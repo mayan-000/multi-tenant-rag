@@ -7,9 +7,12 @@ import httpx
 import pytest
 from sqlalchemy import text
 
+from app.config import get_settings
 from app.main import app
 from app.modules.auth.models import Tenant
 from app.shared.database import AppSessionLocal, app_engine, tenant_session, worker_engine
+
+get_settings().enable_background_worker = False
 
 
 @pytest.fixture(autouse=True)
@@ -52,5 +55,8 @@ async def create_test_tenant() -> AsyncIterator[Callable[[str | None], Awaitable
         async with tenant_session(tid) as scoped:
             await scoped.execute(text("DELETE FROM documents WHERE tenant_id = :tid"), {"tid": tid})
         async with AppSessionLocal() as session:
+            await session.execute(
+                text("DELETE FROM outbox_events WHERE tenant_id = :tid"), {"tid": tid}
+            )
             await session.execute(text("DELETE FROM tenants WHERE id = :tid"), {"tid": tid})
             await session.commit()

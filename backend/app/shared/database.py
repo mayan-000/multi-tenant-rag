@@ -65,6 +65,15 @@ async def tenant_session(tenant_id: UUID) -> AsyncIterator[AsyncSession]:
             yield session
 
 
+@asynccontextmanager
+async def worker_tenant_session(tenant_id: UUID) -> AsyncIterator[AsyncSession]:
+    """Open a transaction-scoped worker AsyncSession with app.current_tenant_id set."""
+    async with WorkerSessionLocal() as session:
+        async with session.begin():
+            await set_tenant_context(session, tenant_id)
+            yield session
+
+
 async def get_db() -> AsyncIterator[AsyncSession]:
     """Unscoped app DB session for auth/bootstrap endpoints only."""
     async with AppSessionLocal() as session:

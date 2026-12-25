@@ -13,6 +13,8 @@ class Settings(BaseSettings):
     app_env: str = "development"
     cors_origins: str = "http://localhost:5173"
     ingestion_concurrency: int = 1
+    enable_background_worker: bool = True
+    worker_poll_interval_seconds: float = 1.5
 
     # PostgreSQL
     database_url: str = "postgresql+asyncpg://app_user:app_password@localhost:5432/rag_db"
