@@ -9,10 +9,13 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.adapters.gemini_adapter import GeminiEmbedder
 from app.adapters.r2_adapter import R2StorageAdapter
+from app.adapters.upstash_adapter import RedisCacheAdapter
 from app.config import get_settings
+from app.modules.analytics.router import router as analytics_router
 from app.modules.auth.router import router as auth_router
 from app.modules.documents.router import router as documents_router
 from app.modules.ingestion.consumer import IngestionConsumer
+from app.modules.retrieval.router import router as retrieval_router
 from app.worker import run_outbox_worker
 
 
@@ -26,6 +29,7 @@ async def _lifespan(_app: FastAPI) -> AsyncIterator[None]:
         consumer = IngestionConsumer(
             storage=R2StorageAdapter(settings),
             embedder=GeminiEmbedder(settings),
+            cache=RedisCacheAdapter(settings),
         )
         worker_task = asyncio.create_task(
             run_outbox_worker(
@@ -63,6 +67,8 @@ def create_app() -> FastAPI:
 
     app.include_router(auth_router)
     app.include_router(documents_router)
+    app.include_router(retrieval_router)
+    app.include_router(analytics_router)
 
     @app.get("/health", tags=["health"])
     async def health() -> dict[str, str]:

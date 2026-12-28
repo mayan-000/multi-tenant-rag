@@ -1,0 +1,268 @@
+{
+  "corpus": [
+    {
+      "chunk_key": "acme_wire_sla",
+      "doc_title": "Acme FinTech Payments Operations Manual",
+      "section_title": "High-Value Wire Settlement SLA",
+      "page_number": 1,
+      "acl_groups": ["general", "finance"],
+      "content": "Acme FinTech guarantees domestic Fedwire settlement within 45 minutes for Tier-1 institutional accounts when submitted before 16:30 EST. International SWIFT MT103 transfers above 250000 USD require dual-custody treasury sign-off and settle within T+1 business days. Cutoff breaches trigger automatic escalation code WIRE-SLA-901."
+    },
+    {
+      "chunk_key": "acme_err_4092",
+      "doc_title": "Acme FinTech Payments Operations Manual",
+      "section_title": "Gateway Error Code ERR-4092 Idempotency Collision",
+      "page_number": 2,
+      "acl_groups": ["general", "engineering"],
+      "content": "Error code ERR-4092 occurs when the payment ledger receives a duplicate X-Idempotency-Key with a mismatched payload SHA-256 digest within the 24-hour replay window. Clients must never auto-retry ERR-4092; instead, inspect the original ledger entry via GET /v2/transfers/{key} and reconcile with the merchant before issuing a new key."
+    },
+    {
+      "chunk_key": "acme_err_5310",
+      "doc_title": "Acme FinTech Payments Operations Manual",
+      "section_title": "Sanctions Screening Hold ERR-5310",
+      "page_number": 3,
+      "acl_groups": ["general", "compliance"],
+      "content": "Error code ERR-5310 indicates an OFAC or EU sanctions watchlist fuzzy match above the 0.88 Jaro-Winkler threshold. Funds are frozen in suspense account SUSP-OFAC-01 pending Level-2 BSA Compliance Officer disposition within 4 business hours. Support staff must not disclose watchlist match details to end customers."
+    },
+    {
+      "chunk_key": "acme_pci_dss",
+      "doc_title": "Acme FinTech Security & Compliance Policy",
+      "section_title": "PCI-DSS 4.0 Cardholder Data Vaulting",
+      "page_number": 4,
+      "acl_groups": ["general", "security"],
+      "content": "Primary Account Numbers (PAN) are tokenized immediately at the edge proxy using format-preserving AES-FF3-1 encryption with HSM-backed keys rotated every 90 days. Raw CVV2/CVC security codes are strictly prohibited from persistent storage in logs, databases, or object buckets under PCI-DSS 4.0 Requirement 3.3."
+    },
+    {
+      "chunk_key": "acme_soc2_incident",
+      "doc_title": "Acme FinTech Security & Compliance Policy",
+      "section_title": "Severity-1 Incident Response & Customer Notification",
+      "page_number": 5,
+      "acl_groups": ["general", "security"],
+      "content": "Severity-1 production incidents impacting payment availability or tenant confidentiality require paging the on-call Incident Commander within 5 minutes and publishing an initial status advisory within 15 minutes. Under SOC 2 Type II and GDPR Article 33, confirmed personal data breaches must be reported to supervisory authorities within 72 hours."
+    },
+    {
+      "chunk_key": "acme_fee_schedule",
+      "doc_title": "Acme FinTech Commercial Pricing Guide",
+      "section_title": "Enterprise Interchange & ACH Fee Schedule",
+      "page_number": 6,
+      "acl_groups": ["general", "finance"],
+      "content": "Standard ACH debit transactions are billed at 0.25 USD flat with a monthly cap of 5 USD per high-value settlement above 50000 USD. Card-not-present transactions follow Interchange-Plus pricing at 15 basis points plus 0.10 USD per authorization. Chargeback representment carries a 15 USD dispute handling fee under code FIN-CHG-15."
+    },
+    {
+      "chunk_key": "acme_key_rotation",
+      "doc_title": "Acme FinTech Engineering Runbook",
+      "section_title": "API Signing Key & mTLS Certificate Rotation",
+      "page_number": 7,
+      "acl_groups": ["general", "engineering"],
+      "content": "Webhook HMAC-SHA256 signing secrets support dual-active keys for a 7-day overlap window during scheduled rotation. Mutual TLS (mTLS) client certificates issued by the internal Acme Root CA expire after 180 days and are automatically renewed via ACME-INTERNAL-04 at day 150."
+    },
+    {
+      "chunk_key": "nova_hipaa_phi",
+      "doc_title": "Nova HealthTech HIPAA Privacy Manual",
+      "section_title": "Protected Health Information Minimum Necessary Rule",
+      "page_number": 1,
+      "acl_groups": ["general", "clinical"],
+      "content": "Nova HealthTech enforces the HIPAA Privacy Rule Minimum Necessary standard (45 CFR 164.502(b)) across all electronic health record exports. Workforce members may only view patient demographics, ICD-10 diagnoses, and lab panels scoped to their assigned clinic department. Bulk exports require Privacy Officer approval ticket HIPAA-SEC-42."
+    },
+    {
+      "chunk_key": "nova_hl7_fhir",
+      "doc_title": "Nova HealthTech Interoperability Spec",
+      "section_title": "HL7 FHIR R4 Observation Ingestion & Code HL7-994",
+      "page_number": 2,
+      "acl_groups": ["general", "engineering"],
+      "content": "Clinical vitals and laboratory results are ingested via HL7 FHIR R4 Observation resources encoded with LOINC identifiers. Malformed bundles missing a valid Patient reference or UCUM unit of measure are quarantined to the dead-letter queue with diagnostic code HL7-994 and retried after EHR mapping correction."
+    },
+    {
+      "chunk_key": "nova_telehealth_sla",
+      "doc_title": "Nova HealthTech Clinical Operations Guide",
+      "section_title": "Telehealth Video Availability & Escalation SLA",
+      "page_number": 3,
+      "acl_groups": ["general", "clinical"],
+      "content": "Nova Telehealth maintains a 99.95% monthly uptime SLA for WebRTC video consultations with maximum one-way audio latency below 150 milliseconds. If a live session drops twice consecutively, clinicians switch to the PSTN audio bridge fallback number and file a P2 clinical continuity ticket within 30 minutes."
+    },
+    {
+      "chunk_key": "nova_baa_retention",
+      "doc_title": "Nova HealthTech Legal & Compliance Handbook",
+      "section_title": "Business Associate Agreements & Audit Log Retention",
+      "page_number": 4,
+      "acl_groups": ["general", "compliance"],
+      "content": "All subprocessors handling electronic Protected Health Information (ePHI) must execute a signed HIPAA Business Associate Agreement (BAA) prior to receiving production credentials. Immutable access audit logs capturing user ID, patient MRN, timestamp, and action must be retained for a minimum of 6 years under 45 CFR 164.312(b)."
+    },
+    {
+      "chunk_key": "nova_ehr_breakglass",
+      "doc_title": "Nova HealthTech Clinical Operations Guide",
+      "section_title": "Emergency Break-the-Glass Clinical Access",
+      "page_number": 5,
+      "acl_groups": ["general", "clinical"],
+      "content": "During life-threatening emergencies, attending physicians may invoke Break-the-Glass (BTG-ER-7) override to view restricted behavioral health or out-of-department charts for up to 4 hours. Every BTG-ER-7 event triggers an immediate alert to the Compliance Audit Queue and requires written justification within 24 hours."
+    },
+    {
+      "chunk_key": "nova_ai_redaction",
+      "doc_title": "Nova HealthTech AI Governance Standard",
+      "section_title": "De-Identification & Safe Harbor Before LLM Inference",
+      "page_number": 6,
+      "acl_groups": ["general", "security"],
+      "content": "Before sending clinical notes to external foundation models without a zero-data-retention BAA, Nova pipelines must strip all 18 HIPAA Safe Harbor identifiers including patient names, social security numbers, MRNs, and dates more granular than year. Synthetic surrogate tokens are substituted using deterministic vault mapping policy DEID-SH-18."
+    },
+    {
+      "chunk_key": "shared_disaster_recovery",
+      "doc_title": "Enterprise Platform Resilience Standard",
+      "section_title": "PostgreSQL Point-in-Time Recovery RPO and RTO Targets",
+      "page_number": 8,
+      "acl_groups": ["general", "engineering"],
+      "content": "Multi-tenant PostgreSQL clusters run continuous WAL archiving to cross-region object storage with a Recovery Point Objective (RPO) of 5 minutes and a Recovery Time Objective (RTO) of 30 minutes. Automated restore drills run quarterly using runbook DR-PG17-QTR to verify row-level security policies and pgvector HNSW index integrity."
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "query": "What does error code ERR-4092 mean and should clients auto-retry it?",
+      "expected_chunk_keys": ["acme_err_4092"]
+    },
+    {
+      "id": "q02",
+      "query": "What is the domestic Fedwire settlement guarantee for Tier-1 accounts?",
+      "expected_chunk_keys": ["acme_wire_sla"]
+    },
+    {
+      "id": "q03",
+      "query": "What triggers escalation code WIRE-SLA-901?",
+      "expected_chunk_keys": ["acme_wire_sla"]
+    },
+    {
+      "id": "q04",
+      "query": "How are funds handled when ERR-5310 sanctions screening triggers?",
+      "expected_chunk_keys": ["acme_err_5310"]
+    },
+    {
+      "id": "q05",
+      "query": "Which suspense account holds frozen OFAC watchlist transfers?",
+      "expected_chunk_keys": ["acme_err_5310"]
+    },
+    {
+      "id": "q06",
+      "query": "Are we allowed to store raw CVV2 codes in logs or databases under PCI-DSS 4.0?",
+      "expected_chunk_keys": ["acme_pci_dss"]
+    },
+    {
+      "id": "q07",
+      "query": "How often are HSM keys rotated for AES-FF3-1 cardholder tokenization?",
+      "expected_chunk_keys": ["acme_pci_dss"]
+    },
+    {
+      "id": "q08",
+      "query": "Within how many hours must confirmed personal data breaches be reported under GDPR Article 33?",
+      "expected_chunk_keys": ["acme_soc2_incident"]
+    },
+    {
+      "id": "q09",
+      "query": "How quickly must the Incident Commander be paged for a Severity-1 outage?",
+      "expected_chunk_keys": ["acme_soc2_incident"]
+    },
+    {
+      "id": "q10",
+      "query": "What is the dispute handling fee under code FIN-CHG-15?",
+      "expected_chunk_keys": ["acme_fee_schedule"]
+    },
+    {
+      "id": "q11",
+      "query": "How much does Acme charge for standard ACH debit transactions?",
+      "expected_chunk_keys": ["acme_fee_schedule"]
+    },
+    {
+      "id": "q12",
+      "query": "How long is the dual-active overlap window for webhook HMAC-SHA256 signing secrets?",
+      "expected_chunk_keys": ["acme_key_rotation"]
+    },
+    {
+      "id": "q13",
+      "query": "When does ACME-INTERNAL-04 automatically renew mTLS client certificates?",
+      "expected_chunk_keys": ["acme_key_rotation"]
+    },
+    {
+      "id": "q14",
+      "query": "What approval ticket is required for bulk electronic health record exports?",
+      "expected_chunk_keys": ["nova_hipaa_phi"]
+    },
+    {
+      "id": "q15",
+      "query": "How does Nova HealthTech enforce the HIPAA Minimum Necessary standard?",
+      "expected_chunk_keys": ["nova_hipaa_phi"]
+    },
+    {
+      "id": "q16",
+      "query": "What causes diagnostic code HL7-994 during FHIR R4 ingestion?",
+      "expected_chunk_keys": ["nova_hl7_fhir"]
+    },
+    {
+      "id": "q17",
+      "query": "Which coding system is used for clinical vitals and lab Observation resources?",
+      "expected_chunk_keys": ["nova_hl7_fhir"]
+    },
+    {
+      "id": "q18",
+      "query": "What is the monthly uptime SLA and audio latency target for Nova Telehealth video?",
+      "expected_chunk_keys": ["nova_telehealth_sla"]
+    },
+    {
+      "id": "q19",
+      "query": "What should clinicians do if a telehealth video call drops twice in a row?",
+      "expected_chunk_keys": ["nova_telehealth_sla"]
+    },
+    {
+      "id": "q20",
+      "query": "How many years must immutable ePHI access audit logs be retained?",
+      "expected_chunk_keys": ["nova_baa_retention"]
+    },
+    {
+      "id": "q21",
+      "query": "What agreement must subprocessors sign before receiving production ePHI credentials?",
+      "expected_chunk_keys": ["nova_baa_retention"]
+    },
+    {
+      "id": "q22",
+      "query": "How long does a BTG-ER-7 emergency override grant access to restricted charts?",
+      "expected_chunk_keys": ["nova_ehr_breakglass"]
+    },
+    {
+      "id": "q23",
+      "query": "When must physicians submit written justification after invoking Break-the-Glass?",
+      "expected_chunk_keys": ["nova_ehr_breakglass"]
+    },
+    {
+      "id": "q24",
+      "query": "What policy governs stripping the 18 HIPAA Safe Harbor identifiers before LLM inference?",
+      "expected_chunk_keys": ["nova_ai_redaction"]
+    },
+    {
+      "id": "q25",
+      "query": "Which sensitive patient fields must be removed under DEID-SH-18?",
+      "expected_chunk_keys": ["nova_ai_redaction"]
+    },
+    {
+      "id": "q26",
+      "query": "What are the PostgreSQL RPO and RTO disaster recovery targets?",
+      "expected_chunk_keys": ["shared_disaster_recovery"]
+    },
+    {
+      "id": "q27",
+      "query": "Which runbook is used for quarterly PostgreSQL restore drills?",
+      "expected_chunk_keys": ["shared_disaster_recovery"]
+    },
+    {
+      "id": "q28",
+      "query": "What approval is needed for international SWIFT MT103 wire transfers over 250000 USD?",
+      "expected_chunk_keys": ["acme_wire_sla"]
+    },
+    {
+      "id": "q29",
+      "query": "How should developers reconcile a duplicate X-Idempotency-Key collision?",
+      "expected_chunk_keys": ["acme_err_4092"]
+    },
+    {
+      "id": "q30",
+      "query": "What regulatory citation requires 6-year retention of healthcare access logs?",
+      "expected_chunk_keys": ["nova_baa_retention"]
+    }
+  ]
+}
