@@ -4,7 +4,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-import fitz  # pymupdf
+import pymupdf
 
 _HEADING_RE = re.compile(r"^(#{1,3})\s+(.+?)\s*$")
 
@@ -16,13 +16,18 @@ class ParsedSection:
     text: str
 
 
+def _sanitize_text(raw: str) -> str:
+    """Strip NUL bytes rejected by PostgreSQL UTF-8 TEXT columns."""
+    return raw.replace("\x00", "").strip()
+
+
 def _parse_pdf(data: bytes) -> list[ParsedSection]:
     sections: list[ParsedSection] = []
-    doc = fitz.open(stream=data, filetype="pdf")
+    doc = pymupdf.open(stream=data, filetype="pdf")
     try:
         for page_idx in range(len(doc)):
             page = doc[page_idx]
-            page_text = str(page.get_text("text")).strip()
+            page_text = _sanitize_text(str(page.get_text("text")))
             if not page_text:
                 continue
             page_num = page_idx + 1
@@ -39,7 +44,7 @@ def _parse_pdf(data: bytes) -> list[ParsedSection]:
 
 
 def _parse_text_or_markdown(data: bytes) -> list[ParsedSection]:
-    decoded = data.decode("utf-8", errors="replace").strip()
+    decoded = _sanitize_text(data.decode("utf-8", errors="replace"))
     if not decoded:
         return []
 

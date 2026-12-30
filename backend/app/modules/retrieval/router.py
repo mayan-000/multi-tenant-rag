@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import logging
 from collections.abc import AsyncIterator
 from typing import Annotated
 
@@ -19,6 +20,7 @@ from app.shared.rate_limit import rate_limit
 from app.shared.security import TenantContext, get_current_tenant_context
 
 router = APIRouter(prefix="/api/v1/retrieval", tags=["retrieval"])
+logger = logging.getLogger(__name__)
 
 
 def get_embedder_port() -> EmbedderPort:
@@ -83,8 +85,14 @@ async def chat_stream(
     )
 
     async def _event_generator() -> AsyncIterator[str]:
-        async for event_name, payload in pipeline.stream_chat(session=session, ctx=ctx, req=req):
-            yield f"event: {event_name}\ndata: {json.dumps(payload)}\n\n"
+        try:
+            async for event_name, payload in pipeline.stream_chat(
+                session=session, ctx=ctx, req=req
+            ):
+                yield f"event: {event_name}\ndata: {json.dumps(payload)}\n\n"
+        except Exception as exc:
+            logger.exception("Error while streaming chat response")
+            yield f"event: error\ndata: {json.dumps({'detail': str(exc)})}\n\n"
 
     return StreamingResponse(
         _event_generator(),
@@ -92,5 +100,6 @@ async def chat_stream(
         headers={
             "Cache-Control": "no-cache",
             "Connection": "keep-alive",
+            "X-Accel-Buffering": "no",
         },
     )
